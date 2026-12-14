@@ -24,6 +24,7 @@ for arg in "$@"; do
 done
 
 modified_files=()
+exit_code=0
 
 for file in $files; do
   if [ ! -f "$file" ]; then
@@ -43,6 +44,7 @@ for file in $files; do
     else
       echo -e "\033[0;31mError\033[0m"
       echo "Failed to run clang-format on $file"
+      exit_code=1
     fi
     rm -f "$TEMP_FILE"
   else
@@ -55,10 +57,12 @@ for file in $files; do
         echo -e "\033[0;31mError\033[0m"
         echo "Formatting issues detected in $file:"
         diff -U 0 "$file" "$TEMP_FILE" | tail -n +3
+        exit_code=1
       fi
     else
       echo -e "\033[0;31mError\033[0m"
       echo "Failed to run clang-format on $file"
+      exit_code=1
     fi
     rm -f "$TEMP_FILE"
   fi
@@ -72,3 +76,5 @@ if [ "$has_inline" = true ] && [ ${#modified_files[@]} -gt 0 ]; then
 elif [ "$has_inline" = true ]; then
   echo -e "\nNo files needed formatting changes."
 fi
+
+exit "$exit_code"

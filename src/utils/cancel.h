@@ -13,8 +13,11 @@
 #include <stop_token>
 
 #include "absl/base/attributes.h"
-#include "grpcpp/server_context.h"
 #include "vmsdk/src/valkey_module_api/valkey_module.h"
+
+namespace grpc {
+class CallbackServerContext;
+}  // namespace grpc
 
 namespace valkey_search {
 namespace cancel {

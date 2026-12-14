@@ -13,11 +13,14 @@
 
 #include "absl/container/flat_hash_set.h"
 #include "absl/status/statusor.h"
-#include "grpcpp/server_context.h"
 #include "src/coordinator/coordinator.pb.h"
 #include "src/index_schema.h"
 #include "src/query/predicate.h"
 #include "src/query/search.h"
+
+namespace grpc {
+class CallbackServerContext;
+}  // namespace grpc
 
 namespace valkey_search::coordinator {
 

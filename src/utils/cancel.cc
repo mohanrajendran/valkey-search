@@ -10,6 +10,7 @@
 #include <limits>
 #include <utility>
 
+#include "grpcpp/server_context.h"
 #include "vmsdk/src/debug.h"
 #include "vmsdk/src/info.h"
 #include "vmsdk/src/log.h"

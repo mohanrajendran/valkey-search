@@ -570,7 +570,9 @@ inline StatusBuilder& StatusBuilder::operator=(const StatusBuilder& sb) {
 }
 
 inline StatusBuilder& StatusBuilder::SetPrepend() & {
-  if (rep_ == nullptr) return *this;
+  if (rep_ == nullptr) {
+    return *this;
+  }
   rep_->message_join_style = MessageJoinStyle::kPrepend;
   return *this;
 }
@@ -579,7 +581,9 @@ inline StatusBuilder&& StatusBuilder::SetPrepend() && {
 }
 
 inline StatusBuilder& StatusBuilder::SetAppend() & {
-  if (rep_ == nullptr) return *this;
+  if (rep_ == nullptr) {
+    return *this;
+  }
   rep_->message_join_style = MessageJoinStyle::kAppend;
   return *this;
 }
@@ -599,7 +603,9 @@ inline StatusBuilder&& StatusBuilder::SetNoLogging() && {
 }
 
 inline StatusBuilder& StatusBuilder::Log(absl::LogSeverity level) & {
-  if (rep_ == nullptr) return *this;
+  if (rep_ == nullptr) {
+    return *this;
+  }
   rep_->logging_mode = Rep::LoggingMode::kLog;
   rep_->log_severity = level;
   return *this;
@@ -610,8 +616,12 @@ inline StatusBuilder&& StatusBuilder::Log(absl::LogSeverity level) && {
 
 inline StatusBuilder& StatusBuilder::LogEveryN(absl::LogSeverity level,
                                                int n) & {
-  if (rep_ == nullptr) return *this;
-  if (n < 1) return Log(level);
+  if (rep_ == nullptr) {
+    return *this;
+  }
+  if (n < 1) {
+    return Log(level);
+  }
   rep_->logging_mode = Rep::LoggingMode::kLogEveryN;
   rep_->log_severity = level;
   rep_->n = n;
@@ -623,7 +633,9 @@ inline StatusBuilder&& StatusBuilder::LogEveryN(absl::LogSeverity level,
 }
 
 inline StatusBuilder& StatusBuilder::VLog(int verbose_level) & {
-  if (rep_ == nullptr) return *this;
+  if (rep_ == nullptr) {
+    return *this;
+  }
   rep_->logging_mode = Rep::LoggingMode::kVLog;
   rep_->verbose_level = verbose_level;
   return *this;
@@ -633,7 +645,9 @@ inline StatusBuilder&& StatusBuilder::VLog(int verbose_level) && {
 }
 
 inline StatusBuilder& StatusBuilder::EmitStackTrace() & {
-  if (rep_ == nullptr) return *this;
+  if (rep_ == nullptr) {
+    return *this;
+  }
   if (rep_->logging_mode == Rep::LoggingMode::kDisabled) {
     // Default to INFO logging; otherwise, nothing would be emitted.
     rep_->logging_mode = Rep::LoggingMode::kLog;
@@ -648,7 +662,9 @@ inline StatusBuilder&& StatusBuilder::EmitStackTrace() && {
 
 template <typename T>
 StatusBuilder& StatusBuilder::operator<<(const T& value) & {
-  if (rep_ == nullptr) return *this;
+  if (rep_ == nullptr) {
+    return *this;
+  }
   rep_->stream << value;
   return *this;
 }
@@ -666,12 +682,16 @@ inline absl::StatusCode StatusBuilder::code() const {
 }
 
 inline StatusBuilder::operator absl::Status() const& {
-  if (rep_ == nullptr) return absl::Status();
+  if (rep_ == nullptr) {
+    return absl::Status();
+  }
   return StatusBuilder(*this).CreateStatusAndConditionallyLog();
 }
 
 inline StatusBuilder::operator absl::Status() && {
-  if (rep_ == nullptr) return absl::Status();
+  if (rep_ == nullptr) {
+    return absl::Status();
+  }
   return std::move(*this).CreateStatusAndConditionallyLog();
 }
 
