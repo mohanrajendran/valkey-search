@@ -156,11 +156,10 @@ It does not represent the strict entry check on current main.
 The model also lacks ordered replica and append-only file replay, unknown deletion records from a relay, and downgrade.
 The sampled results establish behavior in the model within its bounds.
 
-Extend the model before implementing the format change.
-Represent an unordered peer fetch as a map and ordered replay as a stream.
-Add separate reader profiles for the old encoder, the old encoder with strict validation, current main, and the proposed reader.
-Keep the intended delete identity in the test oracle when the actual message omits it.
-Promote the following cases to checks that fail when the same bug returns.
+The [two-key compatibility model](metadata-model/README.md) adds snapshot loading, peer fetches, ordered replay, and rollback.
+It checks previous readers, current main, and individual proposed changes.
+The tests keep the intended delete identity separate when the old record omits it.
+Use the checks below to carry the model behavior into the production repair.
 
 | Case | Required result |
 |---|---|
